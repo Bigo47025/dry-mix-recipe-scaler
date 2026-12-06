@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dry Mix Recipe Scaler</title>
+  <meta name="description" content="Scale a dry-mix recipe by batch size, servings or batch weight, convert cups, tablespoons, teaspoons, grams and ounces, and print jar labels and batch cards.">
+  <meta name="theme-color" content="#1d2a5c">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><div><h1>Dry Mix Recipe Scaler</h1><p>Scale it, convert it, label it.</p></div></div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="scale" class="on">Scale</button>
+      <button role="tab" data-tab="recipes">Recipes</button>
+      <button role="tab" data-tab="convert">Convert</button>
+      <button role="tab" data-tab="print">Print</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SCALE -->
+    <section id="tab-scale" class="tab-panel">
+      <div class="card">
+        <div class="row2">
+          <label class="f grow">Recipe name<input id="rName" autocomplete="off"></label>
+        </div>
+        <div class="row2">
+          <label class="f">Base recipe makes<input id="rServings" inputmode="decimal"></label>
+          <label class="f">of what<input id="rServingLabel" placeholder="biscuits"></label>
+        </div>
+        <h3>Ingredients</h3>
+        <div id="ingList" class="ing-list"></div>
+        <button class="btn ghost" id="addIng">+ Add ingredient</button>
+      </div>
+
+      <div class="card">
+        <h3>Scale by</h3>
+        <div class="seg" id="modeSeg">
+          <button data-mode="times" class="on">Batch size</button>
+          <button data-mode="servings">Servings</button>
+          <button data-mode="weight">Batch weight</button>
+        </div>
+        <div class="row2">
+          <label class="f grow"><span id="targetLabel">Multiply by</span><input id="target" inputmode="decimal" value="2"></label>
+          <label class="f">Show as<select id="showAs">
+            <option value="smart">Smart units</option><option value="original">As written</option>
+            <option value="cup">Cups</option><option value="tbsp">Tablespoons</option><option value="tsp">Teaspoons</option>
+            <option value="g">Grams</option><option value="oz">Ounces</option></select></label>
+        </div>
+        <div class="quick" id="quick"><button data-x="0.5">½×</button><button data-x="1">1×</button><button data-x="2">2×</button><button data-x="3">3×</button><button data-x="4">4×</button><button data-x="10">10×</button></div>
+      </div>
+
+      <div class="card result">
+        <div class="result-head"><h3 id="resTitle">Scaled recipe</h3><span class="pill" id="factorPill">×2</span></div>
+        <table class="res"><thead><tr><th>Amount</th><th>Ingredient</th><th class="num">Grams</th></tr></thead><tbody id="resBody"></tbody></table>
+        <div class="stats">
+          <div><b id="statWeight">0 g</b><span>batch weight</span></div>
+          <div><b id="statServ">0</b><span id="statServLabel">servings</span></div>
+          <div><b id="statJars">0</b><span>jars filled</span></div>
+        </div>
+        <label class="f inline">Fill weight per jar (g)<input id="jarFill" inputmode="decimal" value="113"></label>
+        <p class="hint" id="warn"></p>
+        <div class="actions"><button class="btn primary" id="saveBtn">Save recipe</button><button class="btn ghost" data-goto="print">Labels and batch card</button></div>
+      </div>
+    </section>
+
+    <!-- RECIPES -->
+    <section id="tab-recipes" class="tab-panel" hidden>
+      <div class="actions"><button class="btn primary" id="newRecipe">+ New recipe</button><button class="btn ghost" id="restoreSamples">Add example recipes</button></div>
+      <ul id="recipeList" class="recipe-list"></ul>
+      <p class="hint">Recipes are saved in this browser on this device only.</p>
+    </section>
+
+    <!-- CONVERT -->
+    <section id="tab-convert" class="tab-panel" hidden>
+      <div class="card">
+        <h3>Quick converter</h3>
+        <div class="row2">
+          <label class="f">Amount<input id="cAmt" value="1" inputmode="decimal"></label>
+          <label class="f">From<select id="cFrom"></select></label>
+          <label class="f">To<select id="cTo"></select></label>
+        </div>
+        <label class="f">Ingredient (for cups to grams)<select id="cIng"></select></label>
+        <label class="f" id="cCustomWrap" hidden>Grams per cup<input id="cCustom" inputmode="decimal" value="120"></label>
+        <div class="big-answer" id="cOut">-</div>
+        <p class="hint">Volume to weight uses typical spooned-and-leveled weights. Weigh your own ingredients for the most accurate numbers.</p>
+      </div>
+      <div class="card">
+        <h3>Cheat sheet</h3>
+        <table class="res cheat"><tbody>
+          <tr><td>1 cup</td><td>16 tbsp</td><td>48 tsp</td></tr>
+          <tr><td>½ cup</td><td>8 tbsp</td><td>24 tsp</td></tr>
+          <tr><td>¼ cup</td><td>4 tbsp</td><td>12 tsp</td></tr>
+          <tr><td>1 tbsp</td><td>3 tsp</td><td>≈ 14.8 ml</td></tr>
+          <tr><td>1 oz</td><td>28.35 g</td><td></td></tr>
+          <tr><td>1 lb</td><td>16 oz</td><td>453.6 g</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <!-- PRINT -->
+    <section id="tab-print" class="tab-panel" hidden>
+      <div class="card">
+        <h3>Jar label</h3>
+        <label class="f">Product name<input id="lName"></label>
+        <div class="row2">
+          <label class="f">Net weight per jar (g)<input id="lNet" inputmode="decimal"></label>
+          <label class="f">Made on<input id="lDate" type="date"></label>
+        </div>
+        <label class="f">Made by (optional)<input id="lBy" placeholder="Your kitchen or business name"></label>
+        <label class="f">Directions or note (optional)<input id="lNote" placeholder="e.g. Add 1 cup milk per 2 cups mix"></label>
+        <label class="f">Labels per sheet<select id="lCopies"><option>1</option><option selected>6</option><option>10</option></select></label>
+        <p class="hint">Ingredients are listed heaviest first. Check the labeling rules where you sell.</p>
+        <div class="label-preview" id="labelPreview"></div>
+        <button class="btn primary" id="printLabels">Print labels</button>
+      </div>
+      <div class="card">
+        <h3>Batch card</h3>
+        <div class="row2">
+          <label class="f">Batch number<input id="bNum" placeholder="e.g. 24"></label>
+          <label class="f">Notes<input id="bNotes" placeholder="Mixer speed, sift twice..."></label>
+        </div>
+        <div class="card-preview" id="cardPreview"></div>
+        <button class="btn primary" id="printCard">Print batch card</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="printArea" class="print-area" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer class="foot">Recipes stay in your browser. No sign-up, no tracking.</footer>
+
+  <script src="scaler.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
