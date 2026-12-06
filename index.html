@@ -16,6 +16,7 @@
   <meta name="theme-color" content="#1d2a5c">
   <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="expect" href="#ready-mark" blocking="render">
 </head>
 <body>
   <header class="top">
@@ -39,13 +40,13 @@
           <label class="f">Base recipe makes<input id="rServings" inputmode="decimal"></label>
           <label class="f">of what<input id="rServingLabel" placeholder="biscuits"></label>
         </div>
-        <h3>Ingredients</h3>
+        <h2>Ingredients</h2>
         <div id="ingList" class="ing-list"></div>
         <button class="btn ghost" id="addIng">+ Add ingredient</button>
       </div>
 
       <div class="card">
-        <h3>Scale by</h3>
+        <h2>Scale by</h2>
         <div class="seg" id="modeSeg">
           <button data-mode="times" class="on">Batch size</button>
           <button data-mode="servings">Servings</button>
@@ -62,7 +63,7 @@
       </div>
 
       <div class="card result">
-        <div class="result-head"><h3 id="resTitle">Scaled recipe</h3><span class="pill" id="factorPill">×2</span></div>
+        <div class="result-head"><h2 id="resTitle">Scaled recipe</h2><span class="pill" id="factorPill">×2</span></div>
         <table class="res"><thead><tr><th>Amount</th><th>Ingredient</th><th class="num">Grams</th></tr></thead><tbody id="resBody"></tbody></table>
         <div class="stats">
           <div><b id="statWeight">0 g</b><span>batch weight</span></div>
@@ -85,7 +86,7 @@
     <!-- CONVERT -->
     <section id="tab-convert" class="tab-panel" hidden>
       <div class="card">
-        <h3>Quick converter</h3>
+        <h2>Quick converter</h2>
         <div class="row2">
           <label class="f">Amount<input id="cAmt" value="1" inputmode="decimal"></label>
           <label class="f">From<select id="cFrom"></select></label>
@@ -97,7 +98,7 @@
         <p class="hint">Volume to weight uses typical spooned-and-leveled weights. Weigh your own ingredients for the most accurate numbers.</p>
       </div>
       <div class="card">
-        <h3>Cheat sheet</h3>
+        <h2>Cheat sheet</h2>
         <table class="res cheat"><tbody>
           <tr><td>1 cup</td><td>16 tbsp</td><td>48 tsp</td></tr>
           <tr><td>½ cup</td><td>8 tbsp</td><td>24 tsp</td></tr>
@@ -112,7 +113,7 @@
     <!-- PRINT -->
     <section id="tab-print" class="tab-panel" hidden>
       <div class="card">
-        <h3>Jar label</h3>
+        <h2>Jar label</h2>
         <label class="f">Product name<input id="lName"></label>
         <div class="row2">
           <label class="f">Net weight per jar (g)<input id="lNet" inputmode="decimal"></label>
@@ -126,7 +127,7 @@
         <button class="btn primary" id="printLabels">Print labels</button>
       </div>
       <div class="card">
-        <h3>Batch card</h3>
+        <h2>Batch card</h2>
         <div class="row2">
           <label class="f">Batch number<input id="bNum" placeholder="e.g. 24"></label>
           <label class="f">Notes<input id="bNotes" placeholder="Mixer speed, sift twice..."></label>
@@ -143,5 +144,6 @@
 
   <script src="assets/js/scaler.js"></script>
   <script src="assets/js/app.js"></script>
+  <div id="ready-mark" hidden></div>
 </body>
 </html>
