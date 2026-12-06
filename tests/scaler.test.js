@@ -1,5 +1,5 @@
 // Run with: node tests/scaler.test.js
-const S = require('../scaler.js');
+const S = require('../assets/js/scaler.js');
 let fails = 0; const a = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; };
 a(S.parseQty('1 1/2') === 1.5, 'parses mixed fractions'); a(S.parseQty('1½') === 1.5, 'parses unicode fractions');
 a(isNaN(S.parseQty('abc')), 'rejects text'); a(isNaN(S.parseQty('1/0')), 'rejects divide by zero');
